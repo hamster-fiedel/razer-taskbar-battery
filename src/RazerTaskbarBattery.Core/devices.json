@@ -1,0 +1,346 @@
+{
+  "devices": [
+    {
+      "name": "Naga V3 Pro", "label": "Naga", "kind": "mouse", "verified": true, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00E7", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 0, "interface": 3 },
+        { "pid": "0x00E8", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 0, "interface": 3 }
+      ]
+    },
+    {
+      "name": "Naga Epic", "label": "Naga", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x001F", "connection": "Unknown", "transactionId": "0xFF", "readDelayMs": 1 }
+      ]
+    },
+    {
+      "name": "Mamba 2012", "label": "Mamba", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0024", "connection": "Wired", "transactionId": "0xFF", "readDelayMs": 1 },
+        { "pid": "0x0025", "connection": "Wireless24GHz", "transactionId": "0xFF", "readDelayMs": 1 }
+      ]
+    },
+    {
+      "name": "Ouroboros", "label": "Ouroboros", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0032", "connection": "Unknown", "transactionId": "0xFF", "readDelayMs": 1 }
+      ]
+    },
+    {
+      "name": "Naga Epic Chroma", "label": "Naga", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x003E", "connection": "Unknown", "transactionId": "0xFF", "readDelayMs": 1 }
+      ]
+    },
+    {
+      "name": "Naga Epic Chroma Dock", "label": "Naga", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x003F", "connection": "Unknown", "transactionId": "0xFF", "readDelayMs": 1 }
+      ]
+    },
+    {
+      "name": "Mamba", "label": "Mamba", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0044", "connection": "Wired", "transactionId": "0xFF", "readDelayMs": 1 },
+        { "pid": "0x0045", "connection": "Wireless24GHz", "transactionId": "0xFF", "readDelayMs": 1 }
+      ]
+    },
+    {
+      "name": "Lancehead", "label": "Lancehead", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0059", "connection": "Wired", "transactionId": "0x3F", "readDelayMs": 1 },
+        { "pid": "0x005A", "connection": "Wireless24GHz", "transactionId": "0x3F", "readDelayMs": 1 }
+      ]
+    },
+    {
+      "name": "Atheris", "label": "Atheris", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x0062", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 400 }
+      ]
+    },
+    {
+      "name": "Lancehead Wireless", "label": "Lancehead", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x006F", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x0070", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Mamba Wireless", "label": "Mamba", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0072", "connection": "Wireless24GHz", "transactionId": "0x3F", "readDelayMs": 31 },
+        { "pid": "0x0073", "connection": "Wired", "transactionId": "0x3F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Pro Click", "label": "Pro Click", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0077", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x0080", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Viper Ultimate", "label": "Viper", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x007A", "connection": "Wired", "transactionId": "0xFF", "readDelayMs": 60 },
+        { "pid": "0x007B", "connection": "Wireless24GHz", "transactionId": "0xFF", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "DeathAdder V2 Pro", "label": "DeathAdder", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x007C", "connection": "Wired", "transactionId": "0x3F", "readDelayMs": 60 },
+        { "pid": "0x007D", "connection": "Wireless24GHz", "transactionId": "0x3F", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "Basilisk X HyperSpeed", "label": "Basilisk", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x0083", "connection": "Wireless24GHz", "transactionId": "0xFF", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Basilisk Ultimate", "label": "Basilisk", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0086", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x0088", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Naga Pro", "label": "Naga", "kind": "mouse", "verified": true, "reportsCharging": true,
+      "products": [
+        { "pid": "0x008F", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 1 },
+        { "pid": "0x0090", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Orochi V2", "label": "Orochi", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x0094", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 400 }
+      ]
+    },
+    {
+      "name": "Pro Click Mini", "label": "Pro Click", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x009A", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "DeathAdder V2 X HyperSpeed", "label": "DeathAdder", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x009C", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Viper Mini SE", "label": "Viper", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x009E", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 60 },
+        { "pid": "0x009F", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "Viper V2 Pro", "label": "Viper", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00A5", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00A6", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Naga V2 Pro", "label": "Naga", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00A7", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00A8", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Basilisk V3 Pro", "label": "Basilisk", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00AA", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00AB", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Cobra Pro", "label": "Cobra", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00AF", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00B0", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "HyperPolling Wireless Dongle", "label": "Dongle", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00B3", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "Naga V2 HyperSpeed", "label": "Naga", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x00B4", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "DeathAdder V3 Pro", "label": "DeathAdder", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00B6", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00B7", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Viper V3 HyperSpeed", "label": "Viper", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x00B8", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "Basilisk V3 X HyperSpeed", "label": "Basilisk", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x00B9", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "DeathAdder V4 Pro", "label": "DeathAdder", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00BE", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00BF", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Viper V3 Pro", "label": "Viper", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00C0", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00C1", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "DeathAdder V3 Pro (alt)", "label": "DeathAdder", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00C2", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00C3", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "DeathAdder V3 HyperSpeed", "label": "DeathAdder", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00C4", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00C5", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Pro Click V2 Vertical Edition", "label": "Pro Click", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00C7", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00C8", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Basilisk V3 Pro 35K", "label": "Basilisk", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00CC", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00CD", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Pro Click V2", "label": "Pro Click", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00D0", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00D1", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Basilisk Mobile", "label": "Basilisk", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x00D3", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00D4", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Basilisk V3 Pro 35K Phantom Green Edition", "label": "Basilisk", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00D6", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00D7", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Cobra HyperSpeed", "label": "Cobra", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00DA", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00DB", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 31 }
+      ]
+    },
+    {
+      "name": "Viper V3 Pro SE", "label": "Viper", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00DE", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 31 },
+        { "pid": "0x00DF", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "Orochi V2 2026", "label": "Orochi", "kind": "mouse", "verified": false, "reportsCharging": false,
+      "products": [
+        { "pid": "0x00E0", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 400 }
+      ]
+    },
+    {
+      "name": "Viper V4 Pro", "label": "Viper", "kind": "mouse", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x00E5", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 60 },
+        { "pid": "0x00E6", "connection": "Wireless24GHz", "transactionId": "0x1F", "readDelayMs": 60 }
+      ]
+    },
+    {
+      "name": "BlackWidow V3 Mini HyperSpeed", "label": "BlackWidow", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0258", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 5 },
+        { "pid": "0x0271", "connection": "Wireless24GHz", "transactionId": "0x9F", "readDelayMs": 5 }
+      ]
+    },
+    {
+      "name": "BlackWidow V3 Pro", "label": "BlackWidow", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x025A", "connection": "Wired", "transactionId": "0x3F", "readDelayMs": 5 },
+        { "pid": "0x025C", "connection": "Wireless24GHz", "transactionId": "0x9F", "readDelayMs": 5 }
+      ]
+    },
+    {
+      "name": "DeathStalker V2 Pro", "label": "DeathStalker", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0290", "connection": "Wireless24GHz", "transactionId": "0x9F", "readDelayMs": 5 },
+        { "pid": "0x0292", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 5 }
+      ]
+    },
+    {
+      "name": "DeathStalker V2 Pro TKL", "label": "DeathStalker", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x0296", "connection": "Wireless24GHz", "transactionId": "0x9F", "readDelayMs": 5 },
+        { "pid": "0x0298", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 5 }
+      ]
+    },
+    {
+      "name": "BlackWidow V4 Mini HyperSpeed", "label": "BlackWidow", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x02B9", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 5 },
+        { "pid": "0x02BA", "connection": "Wireless24GHz", "transactionId": "0x9F", "readDelayMs": 5 }
+      ]
+    },
+    {
+      "name": "Joro", "label": "Joro", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x02CD", "connection": "Unknown", "transactionId": "0x1F", "readDelayMs": 5 }
+      ]
+    },
+    {
+      "name": "BlackWidow V4 Low Profile Tenkeyless HyperSpeed", "label": "BlackWidow", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x02D2", "connection": "Wireless24GHz", "transactionId": "0x9F", "readDelayMs": 5 },
+        { "pid": "0x02D4", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 5 }
+      ]
+    },
+    {
+      "name": "BlackWidow V4 Tenkeyless HyperSpeed", "label": "BlackWidow", "kind": "keyboard", "verified": false, "reportsCharging": true,
+      "products": [
+        { "pid": "0x02D5", "connection": "Wireless24GHz", "transactionId": "0x9F", "readDelayMs": 5 },
+        { "pid": "0x02D7", "connection": "Wired", "transactionId": "0x1F", "readDelayMs": 5 }
+      ]
+    }
+  ]
+}

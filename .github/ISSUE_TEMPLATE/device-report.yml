@@ -1,0 +1,51 @@
+name: Device report
+description: Request a new Razer device, or tell us whether a listed one works
+title: "[Device] "
+labels: [device]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First right-click the widget on the taskbar and choose **Report my device…**. This also works while it says "offline".
+        It shows a text with everything we need and without personal data.
+  - type: input
+    id: model
+    attributes:
+      label: Exact model
+      placeholder: Razer Basilisk V3 Pro
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Paste the whole text from the report window.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: percentage
+    attributes:
+      label: Is the battery percentage right (about the same as in Synapse)?
+      options:
+        - "Yes"
+        - "No"
+        - No percentage was found
+        - I can't tell
+    validations:
+      required: true
+  - type: dropdown
+    id: charging
+    attributes:
+      label: Did the charging value change from 0x00 to 0x01 with the cable plugged in?
+      options:
+        - "Yes"
+        - "No"
+        - It has no charging cable
+        - I can't tell
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?

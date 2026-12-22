@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RazerTaskbarBattery.Core/RazerTaskbarBattery.Core.csproj" />
+    <Project Path="src/RazerTaskbarBattery.Hardware/RazerTaskbarBattery.Hardware.csproj" />
+    <Project Path="src/RazerTaskbarBattery.Service/RazerTaskbarBattery.Service.csproj" />
+    <Project Path="src/RazerTaskbarBattery.Monitor/RazerTaskbarBattery.Monitor.csproj" />
+    <Project Path="src/RazerTaskbarBattery.Widget/RazerTaskbarBattery.Widget.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RazerTaskbarBattery.Tests/RazerTaskbarBattery.Tests.csproj" />
+  </Folder>
+</Solution>

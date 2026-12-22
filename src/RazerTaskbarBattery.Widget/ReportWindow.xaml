@@ -1,0 +1,22 @@
+<Window x:Class="RazerTaskbarBattery.Widget.ReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Report my device - Razer Taskbar Battery"
+        Width="600" SizeToContent="Height" MaxHeight="700"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14">
+    <DockPanel Margin="24,20">
+        <TextBlock x:Name="Heading" DockPanel.Dock="Top" FontSize="20" FontWeight="SemiBold" />
+        <TextBlock x:Name="Message" DockPanel.Dock="Top" Margin="0,10,0,0" TextWrapping="Wrap" />
+        <TextBlock x:Name="Result" DockPanel.Dock="Top" Margin="0,12,0,0" TextWrapping="Wrap" FontWeight="SemiBold" />
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="PrimaryButton" Padding="16,6" IsDefault="True" Click="Primary_Click" />
+            <Button x:Name="SkipButton" Padding="16,6" Margin="8,0,0,0" Content="It has no cable" Visibility="Collapsed" Click="Skip_Click" />
+            <Button Padding="16,6" Margin="8,0,0,0" Content="Close" IsCancel="True" Click="Close_Click" />
+        </StackPanel>
+        <TextBox x:Name="ReportText" Margin="0,12,0,0" Height="300" Visibility="Collapsed" IsReadOnly="True"
+                 FontFamily="Consolas" FontSize="12" Padding="6"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+    </DockPanel>
+</Window>

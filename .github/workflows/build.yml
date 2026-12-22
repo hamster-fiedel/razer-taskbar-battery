@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet build RazerTaskbarBattery.slnx -c Release
+      - run: dotnet test RazerTaskbarBattery.slnx -c Release --no-build
+
+  # Pushing a tag such as v1.0.0 creates a draft release with the ready-made ZIP.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Build and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ./build-release.ps1 -Version $env:TAG.TrimStart('v')
+          $zip = (Get-ChildItem dist/*.zip).FullName
+          gh release create $env:TAG $zip --draft --generate-notes --title $env:TAG
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

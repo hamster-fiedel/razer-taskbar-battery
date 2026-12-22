@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>RazerTaskbarBattery.Service</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RazerTaskbarBattery.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RazerTaskbarBattery.Core\RazerTaskbarBattery.Core.csproj" />
+    <ProjectReference Include="..\RazerTaskbarBattery.Hardware\RazerTaskbarBattery.Hardware.csproj" />
+  </ItemGroup>
+
+</Project>

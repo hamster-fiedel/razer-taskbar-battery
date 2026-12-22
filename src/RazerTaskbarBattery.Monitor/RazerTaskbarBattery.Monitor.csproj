@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>RazerTaskbarBattery.Monitor</RootNamespace>
+    <AssemblyName>RazerTaskbarBattery.Monitor</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RazerTaskbarBattery.Service\RazerTaskbarBattery.Service.csproj" />
+  </ItemGroup>
+
+</Project>
