@@ -9,9 +9,11 @@ internal sealed class FileLog(string path, bool verbose)
     private const long MaxBytes = 1024 * 1024;
     private readonly Lock _gate = new();
 
+    public bool Verbose { get; set; } = verbose;
+
     public void Write(LogLevel level, string message)
     {
-        if (level == LogLevel.Trace && !verbose) return;
+        if (level == LogLevel.Trace && !Verbose) return;
         lock (_gate)
         {
             try

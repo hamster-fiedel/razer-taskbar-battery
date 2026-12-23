@@ -9,38 +9,40 @@ namespace RazerTaskbarBattery.Widget;
 /// <summary>Turns a <see cref="BatteryState"/> into what the overlay shows. Shared by all overlay windows.</summary>
 public sealed class WidgetViewModel(WidgetSettings settings, TimeSpan pollInterval) : INotifyPropertyChanged
 {
-    // Segoe Fluent Icons / Segoe MDL2 Assets battery glyphs.
-    // The code points are NOT contiguous: the "full" glyphs live elsewhere (checked by rendering the font).
-    // Index = charge level 0..10.
-    private static readonly int[] BatteryGlyphs =
-        [0xE850, 0xE851, 0xE852, 0xE853, 0xE854, 0xE855, 0xE856, 0xE857, 0xE858, 0xE859, 0xE83F];
-    private static readonly int[] ChargingGlyphs =
-        [0xE85A, 0xE85B, 0xE85C, 0xE85D, 0xE85E, 0xE85F, 0xE860, 0xE861, 0xE862, 0xE83E, 0xEA93];
-    private const string GlyphBatteryUnknown = "";
-
-    private string _glyph = GlyphBatteryUnknown;
-    private string _percentText = "—";
+    private int? _percent;
+    private bool _isCharging;
+    private bool _isLow;
     private string _detailText = "Razer";
     private string _toolTipText = "Razer Taskbar Battery: waiting for first reading…";
     private double _contentOpacity = 1.0;
     private Brush _foreground = Brushes.White;
-    private Brush _percentForeground = Brushes.White;
     private Brush _hoverBackground = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF));
     private bool _lightTheme;
     private BatteryState _last = BatteryState.Initial;
 
-    public string Glyph { get => _glyph; private set => Set(ref _glyph, value); }
-    public string PercentText { get => _percentText; private set => Set(ref _percentText, value); }
+    /// <summary>Null until the first reading.</summary>
+    public int? Percent { get => _percent; private set => Set(ref _percent, value); }
+    public bool IsCharging { get => _isCharging; private set => Set(ref _isCharging, value); }
+    public bool IsLow { get => _isLow; private set => Set(ref _isLow, value); }
+    public bool ShowPercentage => settings.ShowPercentage;
+    public bool LightTheme { get => _lightTheme; private set => Set(ref _lightTheme, value); }
     public string DetailText { get => _detailText; private set => Set(ref _detailText, value); }
     public string ToolTipText { get => _toolTipText; private set => Set(ref _toolTipText, value); }
     public double ContentOpacity { get => _contentOpacity; private set => Set(ref _contentOpacity, value); }
     public Brush Foreground { get => _foreground; private set => Set(ref _foreground, value); }
-    public Brush PercentForeground { get => _percentForeground; private set => Set(ref _percentForeground, value); }
     public Brush HoverBackground { get => _hoverBackground; private set => Set(ref _hoverBackground, value); }
+
+    public void Apply(WidgetSettings newSettings, TimeSpan newPollInterval)
+    {
+        settings = newSettings;
+        pollInterval = newPollInterval;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ShowPercentage)));
+        Update(_last, force: true);
+    }
 
     public void SetTheme(bool lightTaskbar)
     {
-        _lightTheme = lightTaskbar;
+        LightTheme = lightTaskbar;
         Foreground = Freeze(new SolidColorBrush(lightTaskbar ? Color.FromRgb(0x1A, 0x1A, 0x1A) : Colors.White));
         HoverBackground = Freeze(new SolidColorBrush(lightTaskbar ? Color.FromArgb(0x14, 0, 0, 0) : Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)));
         Update(_last, force: true);
@@ -66,17 +68,9 @@ public sealed class WidgetViewModel(WidgetSettings settings, TimeSpan pollInterv
         bool charging = s.Charging == ChargingStatus.Charging && !disconnected
             && s.LastChargingUpdate is { } tc && now - tc <= freshness;
 
-        if (s.BatteryPercent is int pct)
-        {
-            int level = Math.Clamp((int)Math.Round(pct / 10.0), 0, 10);
-            Glyph = char.ConvertFromUtf32((charging ? ChargingGlyphs : BatteryGlyphs)[level]);
-            PercentText = $"{pct}%";
-        }
-        else
-        {
-            Glyph = GlyphBatteryUnknown;
-            PercentText = "—";
-        }
+        Percent = s.BatteryPercent;
+        IsCharging = charging;
+        IsLow = s.BatteryPercent <= settings.LowBatteryPercent && !charging;
 
         string label = !string.IsNullOrWhiteSpace(settings.Label) ? settings.Label.Trim() : s.Device?.Label ?? "Razer";
         // Kept short on purpose: the icon shows charging, and the tooltip has the connection and all details.
@@ -85,11 +79,6 @@ public sealed class WidgetViewModel(WidgetSettings settings, TimeSpan pollInterv
             : label;
 
         ContentOpacity = disconnected || noSignal || s.BatteryPercent is null ? 0.55 : 1.0;
-
-        bool low = s.BatteryPercent is int p && p <= settings.LowBatteryPercent && !charging;
-        PercentForeground = low
-            ? Freeze(new SolidColorBrush(_lightTheme ? Color.FromRgb(0xC4, 0x2B, 0x1C) : Color.FromRgb(0xFF, 0x99, 0xA4)))
-            : Foreground;
 
         ToolTipText = BuildToolTip(s, now);
     }

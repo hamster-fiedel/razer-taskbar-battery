@@ -1,6 +1,7 @@
 <Window x:Class="RazerTaskbarBattery.Widget.OverlayWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RazerTaskbarBattery.Widget"
         Title="Razer Taskbar Battery"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -18,7 +19,7 @@
 
     <Border x:Name="Root"
             CornerRadius="4"
-            Padding="8,0,10,0"
+            Padding="10,0"
             ToolTipService.InitialShowDelay="400"
             ToolTipService.ShowDuration="30000"
             ToolTipService.Placement="Top"
@@ -50,24 +51,21 @@
             </Style>
         </Border.Style>
 
-        <StackPanel x:Name="ContentPanel" Orientation="Horizontal" VerticalAlignment="Center"
+        <StackPanel x:Name="ContentPanel" VerticalAlignment="Center"
                     Opacity="{Binding ContentOpacity}">
-            <TextBlock Text="{Binding Glyph}"
-                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
-                       FontSize="22"
-                       Foreground="{Binding Foreground}"
-                       VerticalAlignment="Center" />
-            <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding PercentText}"
-                           FontFamily="Segoe UI Variable Text, Segoe UI"
-                           FontSize="12" FontWeight="SemiBold"
-                           Foreground="{Binding PercentForeground}" />
-                <TextBlock Text="{Binding DetailText}"
-                           FontFamily="Segoe UI Variable Text, Segoe UI"
-                           FontSize="12"
-                           Opacity="0.78"
-                           Foreground="{Binding Foreground}" />
-            </StackPanel>
+            <local:BatteryIcon HorizontalAlignment="Center"
+                               Percent="{Binding Percent}"
+                               IsCharging="{Binding IsCharging}"
+                               IsLow="{Binding IsLow}"
+                               ShowNumber="{Binding ShowPercentage}"
+                               IsLightTheme="{Binding LightTheme}" />
+            <TextBlock Text="{Binding DetailText}"
+                       HorizontalAlignment="Center"
+                       Margin="0,2,0,0"
+                       FontFamily="Segoe UI Variable Text, Segoe UI"
+                       FontSize="12"
+                       Opacity="0.78"
+                       Foreground="{Binding Foreground}" />
         </StackPanel>
     </Border>
 </Window>

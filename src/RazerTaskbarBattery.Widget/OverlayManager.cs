@@ -32,9 +32,9 @@ internal sealed unsafe class OverlayManager : IDisposable
 
     private static OverlayManager? s_instance; // for the static WinEvent callback
 
-    private readonly WidgetSettings _settings;
-    private readonly BatteryPollingService _service;
-    private readonly DeviceCatalog _catalog;
+    private WidgetSettings _settings;
+    private BatteryPollingService _service;
+    private DeviceCatalog _catalog;
     private ReportWindow? _reportWindow;
     private readonly WidgetViewModel _viewModel;
     private readonly LogSink _log;
@@ -81,6 +81,24 @@ internal sealed unsafe class OverlayManager : IDisposable
         Layout();
     }
 
+    /// <summary>The device report uses the current service, so that must not be replaced while it is open.</summary>
+    public bool IsReportOpen => _reportWindow is not null;
+
+    /// <summary>Uses changed settings from now on. The service may be the same one as before.</summary>
+    public void Apply(WidgetSettings settings, BatteryPollingService service, DeviceCatalog catalog)
+    {
+        _settings = settings;
+        _catalog = catalog;
+        if (!ReferenceEquals(_service, service))
+        {
+            _service.Publisher.StateChanged -= OnStateChanged;
+            _service = service;
+            _service.Publisher.StateChanged += OnStateChanged;
+        }
+        _viewModel.Apply(settings, service.Options.PollInterval);
+        Layout();
+    }
+
     public void RefreshNow() => _service.RequestRefresh();
 
     public void RequestLayout()
@@ -93,7 +111,7 @@ internal sealed unsafe class OverlayManager : IDisposable
     private void OnStateChanged(object? sender, BatteryStateChangedEventArgs e)
     {
         if (e.IsSignificant) _log(LogLevel.Info, $"State: {e.Current.Status} {e.Current.Connection} {e.Current.BatteryPercent?.ToString() ?? "--"}% {e.Current.Charging}" + (e.Current.LastError is null ? "" : $" ({e.Current.LastError})"));
-        _messageSink.Dispatcher.BeginInvoke(() => { _viewModel.Update(e.Current); RequestLayout(); });
+        _messageSink.Dispatcher.BeginInvoke(() => { _viewModel.Update(_service.Current); RequestLayout(); });
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvStdcall)])]
@@ -204,9 +222,7 @@ internal sealed unsafe class OverlayManager : IDisposable
         }
         else
         {
-            var anchors = _anchors.Get(taskbar.Hwnd);
-            int anchorRight = anchors?.WidgetsButtonLeft
-                ?? anchors?.TrayLeft
+            int anchorRight = overlay.Anchor.Update(_anchors.Get(taskbar.Hwnd), bar, TimeSpan.FromMilliseconds(Environment.TickCount64))
                 ?? bar.Right - (int)Math.Round(260 * scale); // until the first UIA probe completes
             x = anchorRight - gap - width + offset;
         }

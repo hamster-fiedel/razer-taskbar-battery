@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using RazerTaskbarBattery.Widget.Interop;
+using RazerTaskbarBattery.Widget.Taskbar;
 
 namespace RazerTaskbarBattery.Widget;
 
@@ -16,6 +17,7 @@ public partial class OverlayWindow : Window
 
     public nint Handle { get; }
     public nint TaskbarHwnd { get; }
+    internal SteadyAnchor Anchor { get; } = new();
 
     internal OverlayWindow(OverlayManager manager, WidgetViewModel viewModel, nint taskbarHwnd)
     {

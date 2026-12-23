@@ -16,16 +16,50 @@ public class WidgetViewModelTests
         return vm;
     }
 
-    // Regression: a full battery used to be drawn as an empty one with a charging bolt.
     [Theory]
-    [InlineData(100, ChargingStatus.NotCharging, 0xE83F)]
-    [InlineData(100, ChargingStatus.Charging, 0xEA93)]
-    [InlineData(90, ChargingStatus.NotCharging, 0xE859)]
-    [InlineData(90, ChargingStatus.Charging, 0xE83E)]
-    [InlineData(0, ChargingStatus.NotCharging, 0xE850)]
-    [InlineData(0, ChargingStatus.Charging, 0xE85A)]
-    public void Uses_the_right_battery_symbol(int percent, ChargingStatus charging, int glyph) =>
-        Assert.Equal(glyph, Show(percent, charging).Glyph[0]);
+    [InlineData(100, ChargingStatus.NotCharging, false, false)]
+    [InlineData(100, ChargingStatus.Charging, true, false)]
+    [InlineData(16, ChargingStatus.NotCharging, false, false)]
+    [InlineData(15, ChargingStatus.NotCharging, false, true)]
+    [InlineData(15, ChargingStatus.Charging, true, false)]
+    [InlineData(0, ChargingStatus.NotCharging, false, true)]
+    public void Battery_shows_level_charging_and_low(int percent, ChargingStatus charging, bool isCharging, bool isLow)
+    {
+        var vm = Show(percent, charging);
+        Assert.Equal(percent, vm.Percent);
+        Assert.Equal(isCharging, vm.IsCharging);
+        Assert.Equal(isLow, vm.IsLow);
+    }
+
+    [Fact]
+    public void Unknown_level_is_neither_zero_nor_low()
+    {
+        var vm = new WidgetViewModel(new WidgetSettings(), TimeSpan.FromSeconds(10));
+        vm.Update(BatteryState.Initial, force: true);
+        Assert.Null(vm.Percent);
+        Assert.False(vm.IsLow);
+    }
+
+    [Fact]
+    public void Hidden_percentage_is_still_in_the_tooltip()
+    {
+        var vm = Show(85, ChargingStatus.NotCharging, settings: new WidgetSettings { ShowPercentage = false });
+        Assert.False(vm.ShowPercentage);
+        Assert.Contains("85%", vm.ToolTipText);
+    }
+
+    [Fact]
+    public void Changed_settings_are_shown_without_a_new_reading()
+    {
+        var vm = Show(50, ChargingStatus.NotCharging);
+        var changed = new List<string?>();
+        vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        vm.Apply(new WidgetSettings { Label = "Mouse", LowBatteryPercent = 60, ShowPercentage = false }, TimeSpan.FromSeconds(10));
+
+        Assert.Equal(("Mouse", true, false, 50), (vm.DetailText, vm.IsLow, vm.ShowPercentage, vm.Percent));
+        Assert.Contains(nameof(vm.ShowPercentage), changed);
+    }
 
     [Fact]
     public void Label_comes_from_the_device_map_or_settings()
